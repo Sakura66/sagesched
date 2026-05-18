@@ -1,16 +1,27 @@
-FROM node:20-slim
+# syntax=docker/dockerfile:1
+# ---- build stage: install all deps (including devDeps) and compile TS ----
+FROM node:20-slim AS builder
 
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev 2>/dev/null || npm install --omit=dev
+RUN npm ci 2>/dev/null || npm install
 
 COPY tsconfig.json .
 COPY src/ src/
 
 RUN npx tsc
 
-COPY llm-proxy.config.example.yaml llm-proxy.config.example.yaml
+# ---- runtime stage: prod deps only ----
+FROM node:20-slim AS runtime
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm ci --omit=dev 2>/dev/null || npm install --omit=dev
+
+COPY --from=builder /app/dist ./dist
+COPY llm-proxy.config.example.yaml ./
 
 EXPOSE 3000
 
