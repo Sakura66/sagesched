@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  predictor:
+    name: Predictor Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: predictor
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: predictor/requirements.txt
+
+      - run: pip install -r requirements.txt
+      - run: pip install pytest
+      - run: pytest tests/ -q --tb=short
+
+  scheduler:
+    name: Scheduler Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scheduler_mvp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scheduler_mvp/requirements.txt
+
+      - run: pip install -r requirements.txt
+      - run: pip install pytest
+      - run: pytest tests/ -q --tb=short
+
+  proxy:
+    name: Proxy Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: predictor/proxy
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: predictor/proxy/package-lock.json
+
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: docker compose build

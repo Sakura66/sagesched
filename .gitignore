@@ -1,0 +1,126 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# ── Node ──
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.usingMetaData/
+.cursor/
+.claude/
+
+# ── Root-level IDE npm artifacts (not project deps) ──
+predictor/package.json
+predictor/package-lock.json
+
+# ── Replaced by root docker-compose.yml ──
+predictor/docker-compose.yml
+
+# ── Environment & Secrets ──
+.env
+!.env.example
+*.pem
+*.key
+
+# ⚠ NEVER commit real config with API keys
+predictor/proxy/llm-proxy.config.yaml
+
+# ── Data & Model artifacts ──
+*.db
+*.index
+predictor/data/
+scheduler_mvp/data/
+*.faiss
+*.pkl
+*.onnx
+*.pt
+*.bin
+
+# ── Test / Coverage ──
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ── Paper / Research (not for open-source) ──
+scheduler_mvp/paper/
+scheduler_mvp/paper_results/
+
+# ── Benchmark results (reproducible, not tracked) ──
+*_benchmark_results.json
+*_result.json
+*_results.json
+predictor/reports/
+
+# ── Non-core scripts (benchmarks, experiments, paper) ──
+# Predictor: keep only seed_mock_data, rebuild_index, run_evaluation, run_simulation
+predictor/scripts/bench_*.py
+predictor/scripts/benchmark_*.py
+predictor/scripts/eval_production_data.py
+predictor/scripts/expand_doubao_pool.py
+predictor/scripts/real_validation.py
+predictor/scripts/seed_doubao_data.py
+predictor/scripts/seed_rich_history.py
+predictor/scripts/sim_*.py
+predictor/scripts/validate_predictor.py
+predictor/scripts/bench_multi_provider.env.example
+
+# Scheduler: keep only run_local, load_test
+scheduler_mvp/scripts/analyze_*.py
+scheduler_mvp/scripts/benchmark_*.py
+scheduler_mvp/scripts/generate_*.py
+scheduler_mvp/scripts/run_adaptive*.py
+scheduler_mvp/scripts/run_calibration*.py
+scheduler_mvp/scripts/run_capacity*.py
+scheduler_mvp/scripts/run_congestion*.py
+scheduler_mvp/scripts/run_drr*.py
+scheduler_mvp/scripts/run_final*.py
+scheduler_mvp/scripts/run_hybrid*.py
+scheduler_mvp/scripts/run_minimal*.py
+scheduler_mvp/scripts/run_paper*.py
+scheduler_mvp/scripts/run_proxy.py
+scheduler_mvp/scripts/run_qos*.py
+scheduler_mvp/scripts/run_quota*.py
+scheduler_mvp/scripts/run_real*.py
+scheduler_mvp/scripts/run_scheduler*.py
+scheduler_mvp/scripts/run_slowdown*.py
+scheduler_mvp/scripts/run_strict*.py
+scheduler_mvp/scripts/run_structure*.py
+scheduler_mvp/scripts/run_true*.py
+scheduler_mvp/scripts/sweep_test.py
+scheduler_mvp/scripts/test_proxy_with_llm.py
+
+# ── Non-core extras ──
+predictor/sdk/
+scheduler_mvp/docs/
+scheduler_mvp/REVISION_LOG.md
+
+# ── Data exports / CSVs ──
+*.csv
+
+# ── Logs & temp ──
+*.log
+tmp/
+temp/

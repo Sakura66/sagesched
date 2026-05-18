@@ -1,0 +1,121 @@
+{
+  "benchmark": "sharegpt_trace_congested",
+  "config": {
+    "mock": {
+      "base_per_token_ms": 3.0,
+      "congestion_alpha": 0.003,
+      "threshold_tokens": 1500,
+      "congestion_alpha_requests": 0.15,
+      "threshold_requests": 5,
+      "jitter_ms": 20
+    },
+    "interactive_max_tokens": 1500,
+    "heavy_max_tokens": 3500
+  },
+  "seed": 42,
+  "seed_count": 300,
+  "test_count": 200,
+  "naive": {
+    "mode": "naive",
+    "total_requests": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "deadline_satisfaction_rate": 0.505,
+    "makespan_ms": 50635.4,
+    "global": {
+      "avg_latency_ms": 9843.4,
+      "p50_latency_ms": 7956.6,
+      "p95_latency_ms": 24237.6,
+      "p99_latency_ms": 31960.8,
+      "avg_queue_delay_ms": -3.8
+    },
+    "short": {
+      "count": 16,
+      "avg_latency_ms": 4891.4,
+      "p50_latency_ms": 2697.4,
+      "p95_latency_ms": 11402.8
+    },
+    "heavy": {
+      "count": 184,
+      "avg_latency_ms": 10274.0,
+      "p50_latency_ms": 8700.4,
+      "p95_latency_ms": 25874.6
+    },
+    "by_bucket": {
+      "long": {
+        "count": 96,
+        "avg_ms": 13769.7,
+        "p95_ms": 27753.1
+      },
+      "medium": {
+        "count": 88,
+        "avg_ms": 6460.6,
+        "p95_ms": 14819.3
+      },
+      "short": {
+        "count": 16,
+        "avg_ms": 4891.4,
+        "p95_ms": 11402.8
+      }
+    },
+    "congestion_diagnostics": {},
+    "events": {
+      "enqueued": 200,
+      "dispatched": 200,
+      "completed": 200
+    }
+  },
+  "scheduler": {
+    "mode": "scheduler",
+    "total_requests": 200,
+    "completed": 199,
+    "completion_rate": 0.995,
+    "deadline_satisfaction_rate": 0.64,
+    "makespan_ms": 54651.0,
+    "global": {
+      "avg_latency_ms": 10221.3,
+      "p50_latency_ms": 6852.1,
+      "p95_latency_ms": 37218.3,
+      "p99_latency_ms": 48072.1,
+      "avg_queue_delay_ms": 8999.5
+    },
+    "short": {
+      "count": 16,
+      "avg_latency_ms": 2275.4,
+      "p50_latency_ms": 742.5,
+      "p95_latency_ms": 8684.3
+    },
+    "heavy": {
+      "count": 183,
+      "avg_latency_ms": 10916.1,
+      "p50_latency_ms": 7455.8,
+      "p95_latency_ms": 39057.9
+    },
+    "by_bucket": {
+      "long": {
+        "count": 95,
+        "avg_ms": 16552.6,
+        "p95_ms": 41890.9
+      },
+      "medium": {
+        "count": 88,
+        "avg_ms": 4831.1,
+        "p95_ms": 14213.9
+      },
+      "short": {
+        "count": 16,
+        "avg_ms": 2275.4,
+        "p95_ms": 8684.3
+      }
+    },
+    "congestion_diagnostics": {},
+    "events": {
+      "enqueued": 200,
+      "dispatched": 199,
+      "delayed": 104,
+      "rejected": 25430,
+      "completed": 199,
+      "promoted": 134
+    }
+  }
+}

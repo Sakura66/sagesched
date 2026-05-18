@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  # ── Workload Predictor (port 8000) ──
+  predictor:
+    build:
+      context: ./predictor
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - predictor-data:/app/data
+    environment:
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+  # ── Request Scheduler (port 8010) ──
+  scheduler:
+    build:
+      context: ./scheduler_mvp
+      dockerfile: Dockerfile
+    ports:
+      - "8010:8010"
+    environment:
+      - PREDICTOR_BASE_URL=http://predictor:8000
+    depends_on:
+      predictor:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── LLM Load Balancer / Proxy (port 3000) ──
+  proxy:
+    build:
+      context: ./predictor/proxy
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config:/app/config:ro
+    environment:
+      - LLM_PROXY_CONFIG=/app/config/llm-proxy.config.yaml
+      - LLM_DASHBOARD_TOKEN=${LLM_DASHBOARD_TOKEN:-}
+    restart: unless-stopped
+
+volumes:
+  predictor-data:

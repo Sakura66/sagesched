@@ -1,0 +1,39 @@
+# ── LLM Load Balancer 配置 ──
+# 用户请求的 model 字段必须和 model_name 完全匹配
+# 同一个 model_name 多个 deployment → 自动按拥塞状态路由
+
+settings:
+  dashboard_token: ${LLM_DASHBOARD_TOKEN}
+  cost_per_failed_request: 3.50
+
+deployments:
+  # ── Azure OpenAI ──
+  - model_name: gpt-5.4-mini     # 用户请求 model: "gpt-5.4-mini"
+    provider: azure
+    api_key: ${AZURE_OPENAI_API_KEY}
+    api_base: ${AZURE_OPENAI_ENDPOINT}
+    account_id: azure-01
+    weight: 1
+
+  - model_name: gpt-5.4-mini     # 同名 = 自动负载均衡
+    provider: azure
+    api_key: ${AZURE_OPENAI_API_KEY_02}
+    api_base: ${AZURE_OPENAI_ENDPOINT_02}
+    account_id: azure-02
+    weight: 1
+
+  # ── Doubao ──
+  - model_name: doubao-seed-2-0-lite-260215
+    provider: seedance
+    api_key: ${SEEDANCE_API_KEY}
+    api_base: ${SEEDANCE_BASE_URL}
+    account_id: doubao
+    weight: 1
+
+  # ── Gemini ──
+  - model_name: gemini-3.1-pro-preview
+    provider: gemini
+    api_key: ${GEMINI_API_KEY}
+    api_base: https://generativelanguage.googleapis.com/v1beta
+    account_id: gemini-direct
+    weight: 1
